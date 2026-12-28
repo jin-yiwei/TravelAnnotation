@@ -5,21 +5,21 @@
   <a href="https://github.com/jin-yiwei/TravelAnnotation/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jin-yiwei/TravelAnnotation/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-16766b"></a>
 </p>
-<p align="center">在地图上画出旅程，用浏览器直接导出 MP4 轨迹动画。</p>
-<p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a></p>
-<p align="center"><strong><a href="https://jin-yiwei.github.io/TravelAnnotation/">在线使用</a> · <a href="https://github.com/jin-yiwei/TravelAnnotation/releases/latest/download/TravelAnnotation.html">下载单文件 HTML</a></strong></p>
+<p align="center">Draw a trip on a map and export the animation as an MP4, right in your browser.</p>
+<p align="center"><a href="README.en.md">English</a> · <a href="README.md">简体中文</a></p>
+<p align="center"><strong><a href="https://jin-yiwei.github.io/TravelAnnotation/">Open the editor</a> · <a href="https://github.com/jin-yiwei/TravelAnnotation/releases/latest/download/TravelAnnotation.html">Download HTML</a></strong></p>
 
-<p align="center"><img src="docs/assets/route.gif" width="600" alt="Beijing → Qingdao → Shanghai"><br><em>北京 → 青岛 → 上海</em></p>
+<p align="center"><img src="docs/assets/route.gif" width="600" alt="Beijing → Qingdao → Shanghai"><br><em>Beijing → Qingdao → Shanghai</em></p>
 
-推荐桌面版 Chrome 或 Edge。点击地图添加站点，拖动线条调整弧度，右键删除拐点。按住 Shift 滚动可微调缩放。
+Use desktop Chrome or Edge. Click to add stops, drag a line to bend it and right-click a bend to remove it. Use Shift + wheel for fine zoom.
 
-- 可选山川、道路或离线底图，支持固定镜头和跟随镜头。
-- 自定义站点和笔刷，可添加交通工具、导入图标或仅显示路线。
-- 导出无声 H.264 MP4，支持 16:9、9:16 和 4:3，最高 4K，取决于设备编码能力。
+- Choose terrain, street or offline maps. Keep the camera fixed or follow the route.
+- Style each stop, choose a brush and add an optional vehicle or your own icon.
+- Export silent H.264 MP4 in 16:9, 9:16 or 4:3 up to 4K, depending on your encoder.
 
-项目不自动保存，请在关闭前导出。在线图层会按当前视野请求地图数据。
+Export before closing. Projects are not saved. Online layers request tiles for your viewport. The interface is in Chinese.
 
-## 本地构建
+## Build locally
 
 Python 3.9+
 
@@ -31,8 +31,8 @@ python scripts/build.py
 
 `dist/TravelAnnotation.html` · [Contributing](CONTRIBUTING.md)
 
-## 致谢与许可
+## Credits and license
 
 [MIT](LICENSE) · [MapLibre](https://maplibre.org/) · [OpenFreeMap](https://openfreemap.org/) · [OpenMapTiles](https://openmaptiles.org/) · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Mapzen Terrain](https://registry.opendata.aws/terrain-tiles/) · [Natural Earth](https://www.naturalearthdata.com/) · [mp4-muxer](https://github.com/Vanilagy/mp4-muxer) · [fflate](https://github.com/101arrowz/fflate)
 
-自研代码及内置图标采用 MIT 协议，第三方许可见 [NOTICE.md](NOTICE.md)。
+Original application code and built-in icons use MIT. See [NOTICE.md](NOTICE.md) for third-party terms.
