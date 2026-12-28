@@ -11,13 +11,11 @@
 
 <p align="center"><img src="docs/assets/route.gif" width="600" alt="Beijing → Qingdao → Shanghai"><br><em>Beijing → Qingdao → Shanghai</em></p>
 
-Use desktop Chrome or Edge. Click to add stops, drag a line to bend it and right-click a bend to remove it. Use Shift + wheel for fine zoom.
-
+- Use desktop Chrome or Edge. Click to add stops, drag a line to bend it and right-click a bend to remove it. Use Shift + wheel for fine zoom.
 - Choose terrain, street or offline maps. Keep the camera fixed or follow the route.
 - Style each stop, choose a brush and add an optional vehicle or your own icon.
 - Export silent H.264 MP4 in 16:9, 9:16 or 4:3 up to 4K, depending on your encoder.
-
-Export before closing. Projects are not saved. Online layers request tiles for your viewport. The interface is in Chinese.
+- Export before closing. Projects are not saved. Online layers request tiles for your viewport. The interface is in Chinese.
 
 ## Build locally
 
@@ -29,10 +27,19 @@ cd TravelAnnotation
 python scripts/build.py
 ```
 
-`dist/TravelAnnotation.html` · [Contributing](CONTRIBUTING.md)
+`dist/TravelAnnotation.html`
+
+## Contributing
+
+See the [contribution guidelines](CONTRIBUTING.md).
 
 ## Credits and license
 
-[MIT](LICENSE) · [MapLibre](https://maplibre.org/) · [OpenFreeMap](https://openfreemap.org/) · [OpenMapTiles](https://openmaptiles.org/) · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Mapzen Terrain](https://registry.opendata.aws/terrain-tiles/) · [Natural Earth](https://www.naturalearthdata.com/) · [mp4-muxer](https://github.com/Vanilagy/mp4-muxer) · [fflate](https://github.com/101arrowz/fflate)
-
-Original application code and built-in icons use MIT. See [NOTICE.md](NOTICE.md) for third-party terms.
+> **Map data**<br>
+> [OpenFreeMap](https://openfreemap.org/) · [OpenMapTiles](https://openmaptiles.org/) · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Mapzen Terrain](https://registry.opendata.aws/terrain-tiles/) · [Natural Earth](https://www.naturalearthdata.com/)
+>
+> **Libraries**<br>
+> [MapLibre](https://maplibre.org/) · [mp4-muxer](https://github.com/Vanilagy/mp4-muxer) · [fflate](https://github.com/101arrowz/fflate)
+>
+> **License**<br>
+> Original code and built-in icons use the [MIT License](LICENSE). See [NOTICE.md](NOTICE.md) for third-party terms.
