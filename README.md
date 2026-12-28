@@ -11,13 +11,11 @@
 
 <p align="center"><img src="docs/assets/route.gif" width="600" alt="Beijing → Qingdao → Shanghai"><br><em>北京 → 青岛 → 上海</em></p>
 
-推荐桌面版 Chrome 或 Edge。点击地图添加站点，拖动线条调整弧度，右键删除拐点。按住 Shift 滚动可微调缩放。
-
+- 推荐桌面版 Chrome 或 Edge。点击地图添加站点，拖动线条调整弧度，右键删除拐点。按住 Shift 滚动可微调缩放。
 - 可选山川、道路或离线底图，支持固定镜头和跟随镜头。
 - 自定义站点和笔刷，可添加交通工具、导入图标或仅显示路线。
 - 导出无声 H.264 MP4，支持 16:9、9:16 和 4:3，最高 4K，取决于设备编码能力。
-
-项目不自动保存，请在关闭前导出。在线图层会按当前视野请求地图数据。
+- 项目不自动保存，请在关闭前导出。在线图层会按当前视野请求地图数据。
 
 ## 本地构建
 
@@ -29,10 +27,19 @@ cd TravelAnnotation
 python scripts/build.py
 ```
 
-`dist/TravelAnnotation.html` · [贡献指南](CONTRIBUTING.md)
+`dist/TravelAnnotation.html`
+
+## 参与贡献
+
+欢迎参与开发，详见[贡献指南](CONTRIBUTING.md)。
 
 ## 致谢与许可
 
-[MIT](LICENSE) · [MapLibre](https://maplibre.org/) · [OpenFreeMap](https://openfreemap.org/) · [OpenMapTiles](https://openmaptiles.org/) · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Mapzen Terrain](https://registry.opendata.aws/terrain-tiles/) · [Natural Earth](https://www.naturalearthdata.com/) · [mp4-muxer](https://github.com/Vanilagy/mp4-muxer) · [fflate](https://github.com/101arrowz/fflate)
-
-自研代码及内置图标采用 MIT 协议，第三方许可见 [NOTICE.md](NOTICE.md)。
+> **地图数据**<br>
+> [OpenFreeMap](https://openfreemap.org/) · [OpenMapTiles](https://openmaptiles.org/) · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Mapzen Terrain](https://registry.opendata.aws/terrain-tiles/) · [Natural Earth](https://www.naturalearthdata.com/)
+>
+> **开源组件**<br>
+> [MapLibre](https://maplibre.org/) · [mp4-muxer](https://github.com/Vanilagy/mp4-muxer) · [fflate](https://github.com/101arrowz/fflate)
+>
+> **许可**<br>
+> 自研代码及内置图标采用 [MIT 协议](LICENSE)，第三方许可见 [NOTICE.md](NOTICE.md)。
