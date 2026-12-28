@@ -106,3 +106,66 @@ function exportSpec(key, fps, aspect, seconds) {
           : "28";
   return { w, h, fps, n, bitrate, codec: "avc1.6400" + level };
 }
+
+// Keep UTF-16 offsets aligned when folding dotted I. Match whole labels first.
+function placeSearch(tsv, legacy) {
+  const fold = (s) => s.replaceAll("İ", "I").toLowerCase();
+  const index = fold(tsv);
+  const oldKeys = legacy.map(([, , name, en]) => [fold(name), fold(en)]);
+  return (input) => {
+    const q = fold(input.trim());
+    if (!q || /[\t\r\n]/.test(q)) return [];
+    const hits = [],
+      aliases = [];
+    const seen = new Set();
+    function collect(needle, exact) {
+      let offset = 0;
+      while (hits.length < 7) {
+        const pos = index.indexOf(needle, offset);
+        if (pos < 0) break;
+        offset = pos + needle.length;
+        if (
+          exact &&
+          offset < index.length &&
+          index[offset] !== "\t" &&
+          index[offset] !== "\n"
+        )
+          continue;
+        const end = index.indexOf("\n", pos);
+        const start = index.lastIndexOf("\n", pos) + 1;
+        offset = end < 0 ? index.length : end + 1;
+        if (seen.has(start)) continue;
+        const line = tsv.slice(start, end < 0 ? undefined : end);
+        const [x, y, country, ...names] = line.split("\t");
+        if (!names.some((n) => (exact ? fold(n) === q : fold(n).includes(q))))
+          continue;
+        const target =
+          exact && fold(names[0]) !== q && fold(names[1]) !== q
+            ? aliases
+            : hits;
+        if (target.length < 7)
+          target.push([+x, +y, names[0], names[1], country]);
+        seen.add(start);
+      }
+    }
+    function fallback(exact) {
+      for (let i = 0; i < legacy.length && hits.length < 7; i++) {
+        if (!oldKeys[i].some((n) => (exact ? n === q : n.includes(q))))
+          continue;
+        const [x, y, n, en] = legacy[i];
+        if (
+          !hits.some(
+            ([u, v]) => Math.abs(u - x) < 0.15 && Math.abs(v - y) < 0.15,
+          )
+        )
+          hits.push([x, y, n, en, ""]);
+      }
+    }
+    collect("\t" + q, true);
+    hits.push(...aliases.slice(0, 7 - hits.length));
+    fallback(true);
+    collect(q, false);
+    fallback(false);
+    return hits;
+  };
+}

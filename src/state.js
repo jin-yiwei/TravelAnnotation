@@ -3,13 +3,13 @@ let W = 1600,
   H = 900;
 const $ = (id) => document.getElementById(id),
   cv = $("view"),
-  geo = JSON.parse(
-    fflate.strFromU8(
-      fflate.unzlibSync(
-        Uint8Array.from(atob("@@data/geo.zlib@@"), (c) => c.charCodeAt(0)),
-      ),
-    ),
-  );
+  geo = JSON.parse(unpack("@@data/geo.zlib@@"));
+function unpack(encoded) {
+  const binary = atob(encoded);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = binary.charCodeAt(i);
+  return fflate.strFromU8(fflate.unzlibSync(bytes));
+}
 const NO_VEHICLE = 5;
 const tools = ["汽车", "火车", "轮船", "飞机", "步行", "无"],
   palette = [
