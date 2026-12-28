@@ -164,28 +164,33 @@ function add(n, x, y, zoom) {
   $("hits").replaceChildren();
 }
 function matches() {
-  let v = $("search").value.trim().toLowerCase(),
+  let v = $("search").value.trim(),
     m = v.split(/[,，\s]+/).map(Number);
   if (!v) return [];
   if (m.length === 2 && Math.abs(m[0]) <= 180 && Math.abs(m[1]) <= 90)
     return [[...m, "地点 " + (P.a.length + 1), ""]];
-  let a = geo.cities.filter(
-    (t) => t[2].includes(v) || t[3].toLowerCase().includes(v),
-  );
-  return a
-    .sort(
-      (a, b) =>
-        +![a[2], a[3].toLowerCase()].includes(v) -
-        +![b[2], b[3].toLowerCase()].includes(v),
-    )
-    .slice(0, 7);
+  if (/^[+\d.,，\s-]+$/.test(v)) return [];
+  return getSearch()(v);
 }
+let searchIndex;
+function getSearch() {
+  return (searchIndex ??= placeSearch(
+    unpack("@@data/places.zlib@@"),
+    geo.cities,
+  ));
+}
+if (window.requestIdleCallback) window.requestIdleCallback(getSearch);
 $("search").oninput = () => {
   let h = $("hits");
   h.replaceChildren();
-  for (let [x, y, n, en] of matches()) {
+  for (let [x, y, n, en, country] of matches()) {
     let b = document.createElement("button");
-    b.textContent = n + " " + en + " · " + x.toFixed(2) + ", " + y.toFixed(2);
+    b.textContent =
+      [n, en, country].filter(Boolean).join(" ") +
+      " · " +
+      x.toFixed(2) +
+      ", " +
+      y.toFixed(2);
     b.onclick = () => add(n, x, y, true);
     h.append(b);
   }
@@ -196,7 +201,7 @@ $("add").onclick = () => {
   else alert("未收录该地点，可点击地图或输入经度,纬度。");
 };
 $("search").onkeydown = (e) => {
-  if (e.key === "Enter") $("add").click();
+  if (!e.isComposing && e.key === "Enter") $("add").click();
   if (e.key === "Escape") $("hits").replaceChildren();
 };
 document.addEventListener("pointerdown", (e) => {
