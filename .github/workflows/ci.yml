@@ -1,0 +1,49 @@
+name: CI
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  convention:
+    name: Check PR
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - run: python3 scripts/ci/check_pr.py
+
+  validate:
+    name: ${{ matrix.check }}
+    if: github.event.action != 'edited' || github.event.changes.base != null
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [Lint, Build, Unit Test]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        if: matrix.check != 'Build'
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - if: matrix.check == 'Lint'
+        run: |
+          npm ci --ignore-scripts
+          npm run lint
+      - if: matrix.check == 'Build'
+        run: python3 scripts/build.py
+      - if: matrix.check == 'Unit Test'
+        run: |
+          npm test
+          python3 -m unittest discover -s tests
